@@ -36,7 +36,7 @@ CFLAGS = -O3 -march=native -mtune=native \
 
 LDFLAGS = -lm -fopenmp -flto -fopt-info-vec-optimized
 
-OBJS = JFNK5.o sub.o  Poisson_Smoother.o exp.o #SG.o #MG.o
+OBJS = JFNK5.o sub.o Poisson_Smoother.o exp.o #SG.o #MG.o
 
 .PHONY: all clean
 
