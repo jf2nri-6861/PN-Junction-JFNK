@@ -1,8 +1,8 @@
+/* JFNK5.c   22:55 2026/12/31 JF2NRI (C)2026 MIT LICENSE */
 /* JFNK4.c   2026/10/08 */
 /* #JFNK.cpp 2026/09/03 18:50:39
-// 10/2 1303 Gimini : anderson3 -> 5
-    GOOGLE AI & JF2NRI
-*/
+// 10/2 1303 Gimini : anderson3 -> 5    */
+
 #include <stdio.h>  
 #include <stdlib.h>
 #include <math.h>
@@ -51,10 +51,8 @@ static double *and_alpha = NULL;
 static double **and_dF = NULL;
 static double **and_dG = NULL;
 						
-						
-						
-						
-						
+		
+				
 						
 // 内部用：小さなサイズ（最大mAndersonHist）の連立方程式を解くヘルパー関数
 static int anderson_gauss_solver(double **A, double *b, double *x, int n) ;
@@ -418,7 +416,7 @@ void Solve3x3(double M[3][3], double w[3], double v[3])
     );
 }
 
-// --- 物理残差関数の計算 (ポアソン & SG連続式) ---
+
 // --- 物理残差関数の計算 (ポアソン & SG連続式：完全復元版) ---
 
 /* [patch113] forward declarations.  ComputeResidual_SG is earlier in this file than the patch113
