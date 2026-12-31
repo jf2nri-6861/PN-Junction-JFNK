@@ -36,7 +36,7 @@ CFLAGS = -O3 -march=native -mtune=native \
 
 LDFLAGS = -lm -fopenmp -flto -fopt-info-vec-optimized
 
-OBJS = JFNK5.o sub.o Poisson_Smoother.o exp.o #SG.o #MG.o
+OBJS = JFNK5.o JFNK5_state.o JFNK5_current.o JFNK5_residual.o JFNK5_precond_lines.o JFNK5_precond_sor.o JFNK5_precond_block.o JFNK5_gmres.o JFNK5_setup.o JFNK5_anderson.o sub.o Poisson_Smoother.o exp.o #SG.o #MG.o
 
 .PHONY: all clean
 
@@ -48,7 +48,16 @@ $(TARGET): $(OBJS)
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-JFNK5.o: JFNK.h
+JFNK5.o: JFNK.h JFNK5_internal.h
+JFNK5_state.o: JFNK.h JFNK5_internal.h
+JFNK5_current.o: JFNK.h JFNK5_internal.h
+JFNK5_residual.o: JFNK.h JFNK5_internal.h
+JFNK5_precond_lines.o: JFNK.h JFNK5_internal.h
+JFNK5_precond_sor.o: JFNK.h JFNK5_internal.h
+JFNK5_precond_block.o: JFNK.h JFNK5_internal.h
+JFNK5_gmres.o: JFNK.h JFNK5_internal.h
+JFNK5_setup.o: JFNK.h JFNK5_internal.h
+JFNK5_anderson.o: JFNK.h JFNK5_internal.h
 sub.o: JFNK.h
 MG.o: JFNK.h MG.h
 Poisson_Smoother.o: JFNK.h
