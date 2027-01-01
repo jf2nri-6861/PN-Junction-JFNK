@@ -18,3 +18,7 @@ static inline double safe_exp(double  x)
 
 }
 
+
+/* [patch132] Bernoulli functions (defined in exp.c) */
+double Bernoulli(double x);
+double dBernoulli(double x);
