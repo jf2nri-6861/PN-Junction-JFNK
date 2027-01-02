@@ -42,7 +42,7 @@ double Bernoulli(double x)
 double dBernoulli(double x)
 {
     double ex, d;
-    if (fabs(x) < 1e-4) return -0.5 + x / 6.0 - x * x * x / 360.0;
+    if (fabs(x) < 1e-4) return -0.5 + x / 6.0 - x * x * x / 180.0;   /* [patch144] the x^3 coefficient is 1/180 = d/dx(-x^4/720), not 1/360. Verified with exact Bernoulli numbers (build171/check_bernoulli.py): B(x)=1-x/2+x^2/12-x^4/720+..., B'(x)=-1/2+x/6-x^3/180+x^5/5040. Old value erred 2.8e-15 absolute at x=1e-4. */
     if (x >  50.0)      return -x * exp(-x);
     if (x < -50.0)      return -1.0;
     ex = exp(x);
